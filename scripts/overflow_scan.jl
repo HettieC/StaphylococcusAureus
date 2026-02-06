@@ -12,7 +12,7 @@ gene_product_molar_masses, membrane_gids = enzyme_constraints!(model,reaction_is
 
 model.reactions["EX_47013"].upper_bound = 0 #block ribose exchange
 
-# loop through to colect data
+# loop through to collect data
 ac_flux = Dict{String,Vector{Float64}}()
 growth = Dict{String,Vector{Float64}}()
 bounds = Dict{String,Vector{Tuple{Float64,Float64}}}()

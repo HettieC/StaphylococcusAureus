@@ -262,6 +262,7 @@ ax = Axis(
     xticklabelrotation = -pi / 3,
     ylabel = L"Reaction flux sensitivity, $\frac{\partial v}{\partial p}$",    
     xticks = ([xtickvals], [xticklabels]),
+    yticks = (ytickvals, yticklabels),
     xlabelsize=7pt,
     ylabelsize=7pt,
     xticklabelsize=6pt,
@@ -272,7 +273,7 @@ ax = Axis(
 )
 hm = heatmap!(
     ax,
-    sens[flux_idxs[sortperm(a)][201:end],:]';
+    sens[flux_idxs[sortperm(a)],:]';
     colormap = reverse(ColorSchemes.RdBu),
     colorrange = (-0.2,0.2)
 )

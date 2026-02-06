@@ -1,20 +1,33 @@
+#### Checking sensitivity of biomass to reactions when permease kcats are 60/h or 120/h ####
+# using StaphylococcusAureus
+# import AbstractFBCModels as A
+# import AbstractFBCModels.CanonicalModel as CM
+# import ConstraintTrees as C
+# using COBREXA
+# import COBREXA as X
+# using CairoMakie
+# using HiGHS, JSON, CSV
+# using JSONFBCModels, DataFrames
+# import DifferentiableMetabolism as D
+# import FastDifferentiation as F
+# const Ex = F.Node
+# using CairoMakie
+# using Latexify
+# using ColorSchemes
+
 using StaphylococcusAureus
+using COBREXA, AbstractFBCModels, ConstraintTrees
+using JSONFBCModels, DataFrames
+using HiGHS, CairoMakie, ColorSchemes, Latexify
 import AbstractFBCModels as A
 import AbstractFBCModels.CanonicalModel as CM
-import ConstraintTrees as C
-using COBREXA
-import COBREXA as X
-using CairoMakie
-using HiGHS, JSON, CSV
-using JSONFBCModels, DataFrames
 import DifferentiableMetabolism as D
 import FastDifferentiation as F
+import COBREXA as X
+
 const Ex = F.Node
-using CairoMakie
-using Latexify
-using ColorSchemes
-flux_zero_tol = 1e-6
-gene_zero_tol = 1e-6
+const flux_zero_tol = 1e-6
+const gene_zero_tol = 1e-6
 
 model, reaction_isozymes = build_model()
 
